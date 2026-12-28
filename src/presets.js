@@ -368,7 +368,7 @@ export function getPresetDefinitions() {
 				options: {
 					presentation_state: '4',
 				},
-			},			
+			},
 		],
 	}
 

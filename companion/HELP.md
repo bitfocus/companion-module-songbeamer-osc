@@ -75,6 +75,11 @@ The module itself or Songbeamer might crash any moment!
 
 ## Changelog
 
+### Version 2.4.0
+
+- added presentation state `video` for SongBeamer 6.17a
+- requires Songbeamer 6.17a
+
 ### Version 2.3.0
 
 - updated to match companion 4.0
