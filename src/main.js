@@ -9,6 +9,33 @@ import { getFeedbackDefinitions } from './feedbacks.js'
 import { getPresetDefinitions } from './presets.js'
 import { variables } from './variables.js'
 
+function parseSongbeamerVersion(version) {
+	const match = version.match(/^(\d+)\.(\d+)(?:\.(\d+))?([a-z]?)$/i)
+	if (!match) {
+		return null
+	}
+
+	const revision = match[4]?.toLowerCase() || ''
+	return {
+		parts: [Number(match[1]), Number(match[2]), Number(match[3] || 0), revision ? revision.charCodeAt(0) - 96 : 0],
+	}
+}
+
+function isSupportedSongbeamerVersion(version) {
+	const parsed = parseSongbeamerVersion(version)
+	const minimum = [6, 17, 0, 1]
+	if (!parsed) {
+		return false
+	}
+
+	for (let index = 0; index < minimum.length; index++) {
+		if (parsed.parts[index] !== minimum[index]) {
+			return parsed.parts[index] > minimum[index]
+		}
+	}
+	return true
+}
+
 class SongbeamerInstance extends InstanceBase {
 	constructor(internal) {
 		super(internal)
@@ -199,11 +226,10 @@ class SongbeamerInstance extends InstanceBase {
 					)
 
 					this.setVariableValues({ _songbeamer_version: this.software_version })
-					const numeric_version = parseFloat(this.software_version.match(/[0-9.]+/g))
-					this.log('info', `'_songbeamer version' changed to ${numeric_version}`)
+					this.log('info', `'_songbeamer version' changed to ${this.software_version}`)
 
-					if (numeric_version < 6.13) {
-						const message = `Using an old Songbeamer ${this.software_version} will cause trouble! Please upgrade to Songbeamer 6.12b or later to avoid unexpected behaviour`
+					if (!isSupportedSongbeamerVersion(this.software_version)) {
+						const message = `Using an unsupported Songbeamer ${this.software_version} will cause trouble! Please upgrade to Songbeamer 6.17a or later to avoid unexpected behaviour`
 						this.log('warn', message)
 						this.updateStatus('BadConfig', message)
 					} else {

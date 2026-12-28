@@ -7,6 +7,8 @@ Therefore it eases up the use of OSC as a remote control by mapping specific act
 
 ## Songbeamer Requirements
 
+This module requires Songbeamer 6.17a or later.
+
 Please be aware that OSC is a functionality that is not enabled in Songbeamer by default.
 Open Tools/Extras -> Midi/OSC Setup and use the OSC tab to enable and configure port setup.
 
