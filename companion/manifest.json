@@ -3,7 +3,7 @@
 	"name": "songbeamer-osc",
 	"shortname": "songbeamer-osc",
 	"description": "Direct: Songbeamer OSC plugin for Companion",
-	"version": "2.4.0",
+	"version": "2.4.2",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-songbeamer-osc.git",
 	"bugs": "https://github.com/bitfocus/companion-module-songbeamer-osc/issues",
